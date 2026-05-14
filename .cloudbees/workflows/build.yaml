@@ -12,6 +12,9 @@ jobs:
     steps:
       - name: checkout
         uses: cloudbees-io/checkout@v1
+      - name: Make mvnw executable
+        uses: docker://alpine:3.18
+        run: chmod +x ./mvnw
       - name: mvn install
         uses: docker://maven:3.9-eclipse-temurin-21-alpine
         run: ./mvnw install
